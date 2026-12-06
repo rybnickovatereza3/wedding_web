@@ -68,6 +68,8 @@ body {
 
 .hero-title {
     margin-top: 0;
+    position: relative;
+    top: 2rem;
     font-family: var(--font-heading);
     font-size: var(--text-display);
     font-weight: 400;
@@ -118,19 +120,8 @@ h2 {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: url("images/chrpa1.png") left -2vw center / auto 95% no-repeat;
-    pointer-events: none;
-}
-
-.hero::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: min(45vw, 600px);
-    height: 65%;
-    z-index: -1;
-    background: url("images/kytka.png") right bottom / contain no-repeat;
+    background: url("images/kytky2.png") center / contain no-repeat;
+    opacity: 0.12;
     pointer-events: none;
 }
 
@@ -329,6 +320,53 @@ main section {
 
 #story .section-content p {
     margin: 0 0 0.4rem;
+}
+
+/* Temporary bridesman surprise */
+.bridesman-trigger {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.bridesman-dialog {
+    width: min(90vw, 30rem);
+    padding: 2.5rem;
+    border: 1px solid var(--sage);
+    background: #f4f2e9;
+    color: var(--text);
+    text-align: center;
+}
+
+.bridesman-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.bridesman-dialog h2 {
+    font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.bridesman-choices {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-sm);
+}
+
+.bridesman-no-slot {
+    min-width: 4rem;
+}
+
+.bridesman-dialog button {
+    padding: 0.7rem 1.5rem;
+    border: 1px solid var(--forest);
+    background: var(--forest);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
 }
 
 .section-content dl {
@@ -638,7 +676,7 @@ fieldset.form-group {
     color: var(--text);
 }
 
-.rsvp-form input:not([type="radio"]),
+.rsvp-form input:not([type="radio"]):not([type="checkbox"]),
 .rsvp-form select,
 .rsvp-form textarea {
     font: inherit;
@@ -758,7 +796,7 @@ fieldset label {
     max-width: none;
 }
 
-.rsvp-form input:not([type="radio"]),
+.rsvp-form input:not([type="radio"]):not([type="checkbox"]),
 .rsvp-form select,
 .rsvp-form textarea {
     width: 100%;
@@ -778,6 +816,38 @@ fieldset label {
 .rsvp-form .attendance-group label:has(input:checked) {
     background: #e9eee5;
     border-color: var(--sage);
+}
+
+.rsvp-form .drinks-group {
+    grid-column: 1 / -1;
+}
+
+.drinks-hint {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+.drinks-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+}
+
+.rsvp-form .drinks-options label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    min-height: 2.5rem;
+    cursor: pointer;
+}
+
+.drinks-options input {
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: var(--forest);
 }
 
 .rsvp-form > .button-primary {
@@ -812,15 +882,6 @@ fieldset label {
         min-height: 100vh;
         min-height: 100svh;
         padding-inline: var(--space-sm);
-    }
-
-    .hero::before {
-        background: url("images/kytky2.png") center / contain no-repeat;
-        opacity: 0.12;
-    }
-
-    .hero::after {
-        display: none;
     }
 
     .rsvp-form {

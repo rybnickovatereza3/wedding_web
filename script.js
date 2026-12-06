@@ -1,4 +1,39 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Temporary bridesman surprise.
+  const bridesmanTrigger = document.querySelector(".bridesman-trigger");
+  const bridesmanDialog = document.getElementById("bridesman-dialog");
+  let bridesmanCloseTimer;
+  let bridesmanNoClicks = 0;
+  bridesmanTrigger?.addEventListener("click", () => bridesmanDialog?.showModal());
+  bridesmanDialog?.querySelectorAll("[data-bridesman-answer]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (button.dataset.bridesmanAnswer === "no") {
+        bridesmanNoClicks += 1;
+        if (bridesmanNoClicks === 3) {
+          bridesmanDialog.querySelector(".bridesman-response").textContent = "Asi ses překlikl...";
+        }
+        const dialogBox = bridesmanDialog.getBoundingClientRect();
+        const buttonBox = button.getBoundingClientRect();
+        const padding = 12;
+        const maxX = Math.max(padding, dialogBox.width - buttonBox.width - padding);
+        const maxY = Math.max(padding, dialogBox.height - buttonBox.height - padding);
+        button.style.position = "absolute";
+        button.style.left = `${padding + Math.random() * (maxX - padding)}px`;
+        button.style.top = `${padding + Math.random() * (maxY - padding)}px`;
+        return;
+      }
+      bridesmanDialog.querySelector(".bridesman-response").textContent = "Bomba!";
+      clearTimeout(bridesmanCloseTimer);
+      bridesmanCloseTimer = setTimeout(() => bridesmanDialog.close(), 1500);
+    });
+  });
+  bridesmanDialog?.addEventListener("close", () => {
+    clearTimeout(bridesmanCloseTimer);
+    bridesmanNoClicks = 0;
+    bridesmanDialog.querySelector(".bridesman-response").textContent = "";
+    bridesmanDialog.querySelector('[data-bridesman-answer="no"]').removeAttribute("style");
+  });
+
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   const fadeElements = document.querySelectorAll(".hero, main section");
   let fadeUpdatePending = false;
